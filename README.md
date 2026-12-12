@@ -1,5 +1,5 @@
 <h1 align="center">
-    <img alt="Huntweb SWAPI: lista de personagens de Star Wars com busca e detalhe" title="Huntweb SWAPI" src="./.github/huntweb-swapi-black-v2.jpg" />
+    <img alt="Huntweb SWAPI no ar em 12/12/2026: lista de personagens de Star Wars com a busca por luke e o card de Luke Skywalker" title="Huntweb SWAPI" src="./.github/tela-lista-busca-1280.jpg" width="640" />
 </h1>
 
 <h3 align="center">Huntweb SWAPI</h3>
@@ -14,13 +14,13 @@
   <a href="LICENSE"><img alt="Licença MIT" src="https://img.shields.io/badge/licen%C3%A7a-MIT-green"></a>
 </p>
 
-> **Projeto de estudo (N1).** Nasceu no meu primeiro bootcamp, foi o meu primeiro front-end consumindo uma API e hoje roda em Vite, React 18 e React Router 7, com testes no jsdom e no navegador. O site está no ar em [douglasabnovato.github.io/huntweb-swapi](https://douglasabnovato.github.io/huntweb-swapi/), conferido em 18/11/2026; para rodar localmente, veja a seção "Como executar".
+> **Projeto de estudo (N1).** Nasceu no meu primeiro bootcamp, foi o meu primeiro front-end consumindo uma API e hoje roda em Vite, React 18 e React Router 7, com testes no jsdom e no navegador. O site está no ar em [douglasabnovato.github.io/huntweb-swapi](https://douglasabnovato.github.io/huntweb-swapi/), conferido em 12/12/2026; para rodar localmente, veja a seção "Como executar".
 
-## Estado e próximos passos (ciclo de 18/11/2026)
+## Estado e próximos passos (estado da `master` conferido em 12/12/2026: sprint de 19/11/2026 pelo PR #49; depois #60 e #67)
 
-Critérios do MVP (N1): 10 de 10 aplicáveis atendidos em 16/11/2026, Finalizado: sim. Os alertas do Dependabot estão ligados, com 0 abertos em 16/11/2026, depois do merge do #36. Evidência em [docs/MVP.md](docs/MVP.md). A `master` está protegida: só recebe mudanças por PR, com o job `raiz` do CI verde.
+Critérios do MVP (N1): 9 de 10 aplicáveis atendidos em 12/12/2026, Finalizado: não. O critério 9 voltou a Parcial: há 2 alertas abertos do Dependabot, ambos de desenvolvimento e sem decisão, o nº 127 (`cross-spawn` 7.0.6, alto, desde 05/12/2026, corrigido na 7.1.0) e o nº 128 (`minimatch`, baixo, desde 07/12/2026, corrigido na 11.0.10); a decisão é do responsável. Antes, 0 abertos de 16/11/2026, depois do merge do #36, até 04/12/2026. Evidência em [docs/MVP.md](docs/MVP.md). A `master` está protegida: só recebe mudanças por PR, com o job `raiz` do CI verde.
 
-Site publicado: [douglasabnovato.github.io/huntweb-swapi](https://douglasabnovato.github.io/huntweb-swapi/). Conferido em 18/11/2026: a lista, o link direto (`/huntweb-swapi/people/1`) e a página não encontrada abrem.
+Site publicado: [douglasabnovato.github.io/huntweb-swapi](https://douglasabnovato.github.io/huntweb-swapi/). Conferido em 12/12/2026: `curl -s -o /dev/null -w "%{http_code}"` no site → 200, e `curl -s` no link direto `/huntweb-swapi/people/1` → 200 com a página do app (`<title>Huntweb SWAPI</title>`). Na `master`: a sprint de 19/11/2026 entrou pelo PR #49 (`064cf71`, run [44526332720](https://github.com/douglasabnovato/huntweb-swapi/actions/runs/44526332720): `raiz` com 11 do Vitest, `e2e` com 4 do Playwright e `deploy`, verdes), e a de 03/12/2026 pelo PR #67 em 07/12/2026 (`37dfa6f`, run [47833377759](https://github.com/douglasabnovato/huntweb-swapi/actions/runs/47833377759): 11 do Vitest, 10 do Playwright e `deploy`, verdes).
 
 **O que foi feito**
 - ESLint no CI, com as regras dos hooks do React ([#40](https://github.com/douglasabnovato/huntweb-swapi/issues/40)).
@@ -33,7 +33,14 @@ Site publicado: [douglasabnovato.github.io/huntweb-swapi](https://douglasabnovat
 - Limite de tempo, mensagens de falha da SWAPI, "Tentar de novo" e filmes no detalhe ([#31](https://github.com/douglasabnovato/huntweb-swapi/pull/31)).
 - Licença MIT ([#21](https://github.com/douglasabnovato/huntweb-swapi/pull/21)).
 
-**O que queremos fazer**
+**O que foi feito depois** (PR #67, na `master` em 07/12/2026): link direto do personagem com 200 (#65), respiro no detalhe (#64), rótulo e exemplo da busca (#63, #61); antes, o fluxo também a 320 px (#57).
+
+**O que queremos fazer** (issues abertas do produto em 12/12/2026)
+- [#51](https://github.com/douglasabnovato/huntweb-swapi/issues/51) Este README com as telas atuais e a evidência da `master`.
+- [#66](https://github.com/douglasabnovato/huntweb-swapi/issues/66) Testar no ar o link do personagem com a barra no fim (`/people/1/`).
+- [#56](https://github.com/douglasabnovato/huntweb-swapi/issues/56) Lançar a v1.0.0 (responsável).
+- [#25](https://github.com/douglasabnovato/huntweb-swapi/issues/25) Pages: ligado e publicado; fechar a issue é do responsável.
+- Decidir os alertas nº 127 e nº 128 do Dependabot: atualizar o `package-lock.json` ou registrar numa ADR (responsável).
 - [#38](https://github.com/douglasabnovato/huntweb-swapi/issues/38) Exigir o job `e2e` no ruleset da `master` (responsável).
 - [#42](https://github.com/douglasabnovato/huntweb-swapi/issues/42) Validar a hipótese com 3 pessoas no site publicado.
 
@@ -52,9 +59,12 @@ Site publicado: [douglasabnovato.github.io/huntweb-swapi](https://douglasabnovat
 - Navegável pelo teclado, com foco visível, rótulos e título da aba por página.
 
 <p align="center" style="display: flex; align-items: flex-start; justify-content: center;">
-  <img alt="Lista de personagens no computador" title="Lista no computador" src="./.github/huntweb-swapi-desktop.jpg" width="400px">
-  <img alt="Lista de personagens no celular" title="Lista no celular" src="./.github/huntweb-swapi-mobile.jpg" height="400px">
+  <img alt="Lista a 1280 px com a busca: logo Star Wars no topo, campo Buscar personagem pelo nome com luke, o card de Luke Skywalker com planeta natal Tatooine e ano 19BBY, o botão Acessar e a paginação Página 1 de 1" src="./.github/tela-lista-busca-1280.jpg" width="480">
+  <img alt="Detalhe de Luke Skywalker a 375 px: ano de nascimento, altura, massa, gênero, cores, planeta natal Tatooine e a lista de filmes em ordem de lançamento" src="./.github/tela-detalhe-375.jpg" width="200">
+  <img alt="Página não encontrada a 1280 px: logo Star Wars, o título Página não encontrada e o link Voltar para a lista" src="./.github/tela-nao-encontrada-1280.jpg" width="480">
 </p>
+
+<p align="center"><em>Capturas do site publicado em 12/12/2026.</em></p>
 
 ## 🛠 Tecnologias
 
@@ -94,7 +104,7 @@ A URL da API pode ser trocada em `.env` (`VITE_SWAPI_URL`, modelo em `.env.examp
 ### Publicação
 
 - GitHub Pages (gratuito), publicado pelo workflow `CI` a cada push na `master`, depois dos jobs `raiz` e `e2e` verdes.
-- No ar em https://douglasabnovato.github.io/huntweb-swapi/ (conferido em 18/11/2026). Passo a passo em [docs/DEPLOY.md](docs/DEPLOY.md).
+- No ar em https://douglasabnovato.github.io/huntweb-swapi/ (conferido em 12/12/2026: 200). Passo a passo em [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## 🧠 O que aprendi
 

@@ -8,7 +8,7 @@
 
 **Finalizado:** não, desde 12/12/2026: o 9 volta a Parcial com 2 alertas abertos do Dependabot, de desenvolvimento e sem decisão (nº 127 `cross-spawn` 7.0.6, alto, GHSA-m6qr-m48x-3xhh, aberto em 05/12/2026, corrigido na 7.1.0; nº 128 `minimatch`, baixo, GHSA-3924-r96c-gp9w, aberto em 07/12/2026, corrigido na 11.0.10). A decisão (atualizar o `package-lock.json` ou registrar numa ADR) é do responsável. Antes: sim, de 16/11/2026, depois do merge do #36 na `master`, com 0 alertas abertos.
 
-**Estado em 18/11/2026:** os 10 critérios aplicáveis atendem. O responsável ligou o Pages (origem GitHub Actions), e o site responde em https://douglasabnovato.github.io/huntweb-swapi/ com o build do commit `51c94e3` da `master` (deploy de 16/11/2026). O link direto e a página não encontrada funcionam no site. O critério 7, que mediria o site publicado, não se aplica em N1.
+**Estado em 12/12/2026:** 9 de 10 critérios aplicáveis atendem; o 9 está Parcial, com os alertas nº 127 e nº 128 do Dependabot sem decisão (ver "Finalizado"). O responsável ligou o Pages (origem GitHub Actions), e o site responde em https://douglasabnovato.github.io/huntweb-swapi/ com o build do commit `37dfa6f` da `master` (deploy de 07/12/2026, run 47833377759). Em 18/11/2026, os 10 atendiam. O link direto e a página não encontrada funcionam no site. O critério 7, que mediria o site publicado, não se aplica em N1.
 
 ## 1. Critérios
 

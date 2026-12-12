@@ -16,7 +16,7 @@
 
 > **Projeto de estudo (N1).** Nasceu no meu primeiro bootcamp, foi o meu primeiro front-end consumindo uma API e hoje roda em Vite, React 18 e React Router 7, com testes no jsdom e no navegador. O site está no ar em [douglasabnovato.github.io/huntweb-swapi](https://douglasabnovato.github.io/huntweb-swapi/), conferido em 12/12/2026; para rodar localmente, veja a seção "Como executar".
 
-## Estado e próximos passos (sprint de 19/11/2026 na `master` pelo PR #49; conferido em 12/12/2026)
+## Estado e próximos passos (estado da `master` conferido em 12/12/2026: sprint de 19/11/2026 pelo PR #49; depois #60 e #67)
 
 Critérios do MVP (N1): 9 de 10 aplicáveis atendidos em 12/12/2026, Finalizado: não. O critério 9 voltou a Parcial: há 2 alertas abertos do Dependabot, ambos de desenvolvimento e sem decisão, o nº 127 (`cross-spawn` 7.0.6, alto, desde 05/12/2026, corrigido na 7.1.0) e o nº 128 (`minimatch`, baixo, desde 07/12/2026, corrigido na 11.0.10); a decisão é do responsável. Antes, 0 abertos de 16/11/2026, depois do merge do #36, até 04/12/2026. Evidência em [docs/MVP.md](docs/MVP.md). A `master` está protegida: só recebe mudanças por PR, com o job `raiz` do CI verde.
 

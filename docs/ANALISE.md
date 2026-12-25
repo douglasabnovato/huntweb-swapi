@@ -1,5 +1,7 @@
 # Análise — Huntweb SWAPI
 
+> Registro histórico. O estado atual está em [MVP.md](MVP.md).
+
 ## 1. Especificação
 
 Front-end que lista personagens de Star Wars a partir da SWAPI e mostra o detalhe de cada um.

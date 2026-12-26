@@ -4,7 +4,7 @@
 
 ## Estado e próximos passos (estado da `master` conferido em 12/12/2026: sprint de 19/11/2026 pelo PR #49; depois #60 e #67)
 
-Critérios do MVP (N1): 9 de 10 aplicáveis atendidos em 21/12/2026, Finalizado: não. O critério 9 está Parcial, com 3 alertas abertos do Dependabot sem decisão (3 de desenvolvimento). Em 12/12/2026 eram 2 alertas abertos do Dependabot, ambos de desenvolvimento e sem decisão, o nº 127 (`cross-spawn` 7.0.6, alto, desde 05/12/2026, corrigido na 7.1.0) e o nº 128 (`minimatch`, baixo, desde 07/12/2026, corrigido na 11.0.10); a decisão é do responsável. Antes, 0 abertos de 16/11/2026, depois do merge do #36, até 04/12/2026. Evidência em [docs/MVP.md](MVP.md). A `master` está protegida: só recebe mudanças por PR, com o job `raiz` do CI verde.
+Critérios do MVP (N1): 9 de 10 aplicáveis atendidos em 26/12/2026, Finalizado: não. O critério 9 está Parcial desde 12/12/2026: os 3 alertas abertos foram corrigidos na `master`, e falta a decisão do responsável sobre o `parse5` (nº 131), só dos testes. Evidência em [docs/MVP.md](MVP.md). A `master` está protegida: só recebe mudanças por PR, com o job `raiz` do CI verde.
 
 Site publicado: [douglasabnovato.github.io/huntweb-swapi](https://douglasabnovato.github.io/huntweb-swapi/). Conferido em 12/12/2026: `curl -s -o /dev/null -w "%{http_code}"` no site → 200, e `curl -s` no link direto `/huntweb-swapi/people/1` → 200 com a página do app (`<title>Huntweb SWAPI</title>`). Na `master`: a sprint de 19/11/2026 entrou pelo PR #49 (`064cf71`, run [44526332720](https://github.com/douglasabnovato/huntweb-swapi/actions/runs/44526332720): `raiz` com 11 do Vitest, `e2e` com 4 do Playwright e `deploy`, verdes), e a de 03/12/2026 pelo PR #67 em 07/12/2026 (`37dfa6f`, run [47833377759](https://github.com/douglasabnovato/huntweb-swapi/actions/runs/47833377759): 11 do Vitest, 10 do Playwright e `deploy`, verdes).
 
@@ -22,11 +22,11 @@ Site publicado: [douglasabnovato.github.io/huntweb-swapi](https://douglasabnovat
 **O que foi feito depois** (PR #67, na `master` em 07/12/2026): link direto do personagem com 200 (#65), respiro no detalhe (#64), rótulo e exemplo da busca (#63, #61); antes, o fluxo também a 320 px (#57).
 
 **O que queremos fazer** (issues abertas do produto em 12/12/2026)
+- Decidir o `parse5` (nº 131), só dos testes: aceitar o risco numa ADR ou subir o `jsdom` para o 31 (responsável).
 - [#51](https://github.com/douglasabnovato/huntweb-swapi/issues/51) Este README com as telas atuais e a evidência da `master`.
 - [#66](https://github.com/douglasabnovato/huntweb-swapi/issues/66) Testar no ar o link do personagem com a barra no fim (`/people/1/`).
 - [#56](https://github.com/douglasabnovato/huntweb-swapi/issues/56) Lançar a v1.0.0 (responsável).
 - [#25](https://github.com/douglasabnovato/huntweb-swapi/issues/25) Pages: ligado e publicado; fechar a issue é do responsável.
-- Decidir os alertas nº 127 e nº 128 do Dependabot: atualizar o `package-lock.json` ou registrar numa ADR (responsável).
 - [#38](https://github.com/douglasabnovato/huntweb-swapi/issues/38) Exigir o job `e2e` no ruleset da `master` (responsável).
 - [#42](https://github.com/douglasabnovato/huntweb-swapi/issues/42) Validar a hipótese com 3 pessoas no site publicado.
 

@@ -14,7 +14,8 @@
 #loader .loader-image {
     animation: loaderSpin infinite 2.5s linear;
     height: 8rem;
-    fill: var(--COLOR_YELLOW);
+    /* O desenho é cinza-escuro e entra como <img>, que não aceita fill de fora: invertido, aparece no fundo escuro */
+    filter: invert(1);
 }
 
 @keyframes loaderSpin {

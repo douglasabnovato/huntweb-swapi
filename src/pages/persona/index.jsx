@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import Loader from "../../components/Loader";
+import PlanetBadge from "../../components/PlanetBadge";
 import PlanetName from "../../components/PlanetName";
 import { fetchPerson, filmTitles } from "../../lib/swapi";
 import useTitle from "../../lib/useTitle";
@@ -51,12 +52,15 @@ export default function Persona() {
           <h1 ref={titleRef} tabIndex={-1}>{error.status === 404 ? "Personagem não encontrado" : "Não foi possível carregar"}</h1>
           <p role="alert">{error.message}</p>
           {error.status !== 404 && (
-            <button type="button" onClick={() => setAttempt((a) => a + 1)}>Tentar de novo</button>
+            <button type="button" className="button" onClick={() => setAttempt((a) => a + 1)}>Tentar de novo</button>
           )}
         </>
       ) : !persona ? <Loader label="Carregando personagem…" /> : (
         <>
-          <h1 ref={titleRef} tabIndex={-1}>{persona.name}</h1>
+          <div className="who">
+            <PlanetBadge name={persona.name} homeworld={persona.homeworld} />
+            <h1 ref={titleRef} tabIndex={-1}>{persona.name}</h1>
+          </div>
           <dl>
             {FIELDS.map(([k, label]) => (
               <div key={k}><dt>{label}</dt><dd>{persona[k]}</dd></div>

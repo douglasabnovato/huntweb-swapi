@@ -1,16 +1,17 @@
 /* Detalhe do personagem */
-.persona-info { max-width: 700px; margin: 120px auto 40px; padding: 24px; background: #fff; border-radius: 5px; border: 1px solid #ddd; }
-.persona-info h1 { font-size: 32px; color: #020004; }
+.persona-info { max-width: 700px; margin: 120px auto 40px; padding: 24px; background: var(--panel); border-radius: 12px; border: 1px solid var(--line); }
+.persona-info .who { display: flex; align-items: center; gap: 16px; }
+.persona-info h1 { font-size: 32px; min-width: 0; overflow-wrap: anywhere; }
 .persona-info dl { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; }
-.persona-info dt { font-weight: bold; color: #333; font-size: 14px; }
-.persona-info dd { color: #555; margin-top: 2px; text-transform: capitalize; }
-.persona-info p { color: #555; margin-top: 8px; }
+.persona-info dt { font-weight: bold; color: var(--text-soft); font-size: 14px; }
+.persona-info dd { margin-top: 2px; text-transform: capitalize; }
+.persona-info p { margin-top: 8px; }
 .persona-info .actions { display: flex; gap: 16px; align-items: center; margin-top: 24px; }
-.persona-info .actions a, .persona-info .link-button { color: #1a4f8b; font-size: 16px; }
+.persona-info .actions a, .persona-info .link-button { color: var(--yellow); font-size: 16px; }
 .persona-info .link-button { background: none; border: 0; text-decoration: underline; cursor: pointer; }
-.persona-info > button { margin-top: 12px; padding: 10px 16px; border-radius: 5px; border: 0; background: #34343b; color: #ffe81f; font-size: 16px; font-weight: bold; cursor: pointer; }
-.persona-info h2 { font-size: 20px; color: #020004; margin-top: 24px; }
-.persona-info .films { margin-top: 8px; padding-left: 20px; color: #555; line-height: 1.6; }
+.persona-info > .button { margin-top: 16px; }
+.persona-info h2 { font-size: 20px; margin-top: 24px; }
+.persona-info .films { margin-top: 8px; padding-left: 20px; line-height: 1.6; }
 /* No celular o cabeçalho tem 100 px: 116 px dá 16 px de respiro entre ele e o cartão (#54), perto dos 20 px da mesa */
 @media (max-width: 480px) { .persona-info { margin: 116px 12px 24px; } .persona-info dl { grid-template-columns: 1fr; } }
 /* Fim de persona/styles.css */

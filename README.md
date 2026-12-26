@@ -6,11 +6,11 @@ Personagens de Star Wars com busca, paginação e detalhe, consumindo a [SWAPI](
 
 [![CI](https://github.com/douglasabnovato/huntweb-swapi/actions/workflows/ci.yml/badge.svg)](https://github.com/douglasabnovato/huntweb-swapi/actions/workflows/ci.yml)
 
-<img alt="Lista de personagens com a busca por luke e o card de Luke Skywalker, com planeta natal Tatooine, ano 19BBY e o botão Acessar" src="./.github/tela-lista-busca-1280.jpg" width="640">
+<img alt="Busca por luke na lista de personagens: o cartão de Luke Skywalker, com um planeta ilustrado e as iniciais LS, planeta natal Tatooine, ano 19BBY e o botão Ver ficha completa" src="./.github/tela-lista-busca-1280.jpg" width="640">
 
-<img alt="Detalhe de Luke Skywalker no celular: nascimento, altura, massa, planeta natal e filmes" src="./.github/tela-detalhe-375.jpg" width="240">
+<img alt="Ficha de Luke Skywalker no celular: ano de nascimento, altura, massa, gênero, cores, planeta natal e filmes" src="./.github/tela-detalhe-375.jpg" width="240">
 
-*Capturas do site publicado em 12/12/2026.*
+*Capturas do site publicado, em 26/12/2026.*
 
 Projeto de estudo. Nasceu no meu primeiro bootcamp e foi o meu primeiro front-end consumindo uma API.
 

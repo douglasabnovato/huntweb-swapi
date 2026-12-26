@@ -1,6 +1,6 @@
 /* Testes: id a partir da URL, lista com planeta resolvido, paginação na URL, busca, erro e detalhe */
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, cleanup } from "@testing-library/react";
+import { render, screen, cleanup, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import App from "../App";
@@ -122,11 +122,13 @@ describe("detalhe", () => {
 
 describe("valores que a SWAPI manda em inglês", () => {
   it("dado que falta aparece em português na lista e na ficha", async () => {
-    const semDados = { ...person(1, "Arvel Crynyd"), birth_year: "unknown", gender: "n/a", hair_color: "none" };
-    handler = (u) => [200, /\/people\/\d/.test(u.pathname) ? semDados : { count: 1, next: null, previous: null, results: [semDados] }];
+    const semDados = { ...person(1, "Arvel Crynyd", 28), birth_year: "unknown", gender: "n/a", hair_color: "none" };
+    /* O planeta 28 da SWAPI se chama "unknown" */
+    handler = (u) => [200, u.pathname.endsWith("/planets/28/") ? { name: "unknown" } : /\/people\/\d/.test(u.pathname) ? semDados : { count: 1, next: null, previous: null, results: [semDados] }];
     renderAt("/");
     await screen.findByRole("heading", { name: "Arvel Crynyd" });
     expect(screen.getByText("Ano de nascimento:").nextSibling.textContent).toBe("desconhecido");
+    await waitFor(() => expect(screen.getByText("Planeta natal:").nextSibling.textContent).toBe("desconhecido"));
     cleanup();
     renderAt("/people/1");
     await screen.findByRole("heading", { name: "Arvel Crynyd" });

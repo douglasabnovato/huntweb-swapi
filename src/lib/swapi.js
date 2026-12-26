@@ -53,7 +53,7 @@ export async function planetName(url) {
   const id = idFromUrl(url);
   if (!id) return "desconhecido";
   if (!planetCache.has(id)) {
-    planetCache.set(id, getJson(`${SWAPI}/planets/${id}/`).then((p) => p.name).catch(() => "desconhecido"));
+    planetCache.set(id, getJson(`${SWAPI}/planets/${id}/`).then((p) => valueBR(p.name)).catch(() => "desconhecido"));
   }
   return planetCache.get(id);
 }

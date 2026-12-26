@@ -48,12 +48,18 @@ export function fetchPerson(id, opts) {
 
 const planetCache = new Map(planets.results.map((p) => [idFromUrl(p.url), p.name]));
 
-/* Nome do planeta natal: usa o JSON local e, se faltar, busca uma vez e guarda */
+/* Nome do planeta natal: usa o JSON local e guarda as buscas que deram certo */
 export async function planetName(url) {
   const id = idFromUrl(url);
   if (!id) return "desconhecido";
   if (!planetCache.has(id)) {
-    planetCache.set(id, getJson(`${SWAPI}/planets/${id}/`).then((p) => valueBR(p.name)).catch(() => "desconhecido"));
+    const request = getJson(`${SWAPI}/planets/${id}/`)
+      .then((p) => valueBR(p.name))
+      .catch(() => {
+        planetCache.delete(id);
+        return "não foi possível carregar";
+      });
+    planetCache.set(id, request);
   }
   return planetCache.get(id);
 }

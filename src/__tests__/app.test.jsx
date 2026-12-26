@@ -43,6 +43,28 @@ describe("falhas da SWAPI", () => {
     expect(fetch.mock.calls[0][1].signal).toBeInstanceOf(AbortSignal);
   });
 
+  it("busca o planeta de novo ao abrir a ficha após uma falha", async () => {
+    const personagem = person(42, "Personagem de teste", 9999);
+    let pedidosDoPlaneta = 0;
+    handler = (u) => {
+      if (u.pathname.endsWith("/planets/9999/")) {
+        pedidosDoPlaneta += 1;
+        return pedidosDoPlaneta === 1 ? [503, {}] : [200, { name: "Planeta de teste" }];
+      }
+      if (u.pathname.endsWith("/people/42/")) return [200, personagem];
+      return [200, { count: 1, next: null, previous: null, results: [personagem] }];
+    };
+
+    renderAt("/");
+    expect(await screen.findByText("não foi possível carregar")).toBeTruthy();
+    await userEvent.click(screen.getByRole("link", { name: "Ver ficha completa de Personagem de teste" }));
+    expect(await screen.findByText("Planeta de teste")).toBeTruthy();
+
+    await userEvent.click(screen.getByRole("link", { name: "Ir para a lista" }));
+    expect(await screen.findByText("Planeta de teste")).toBeTruthy();
+    expect(pedidosDoPlaneta).toBe(2);
+  });
+
   it("lista sem rede mostra o aviso e volta com \"Tentar de novo\"", async () => {
     globalThis.fetch = vi.fn(async () => { throw new TypeError("Failed to fetch"); });
     renderAt("/");

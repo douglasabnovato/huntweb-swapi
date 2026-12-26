@@ -120,6 +120,22 @@ describe("detalhe", () => {
   });
 });
 
+describe("valores que a SWAPI manda em inglês", () => {
+  it("dado que falta aparece em português na lista e na ficha", async () => {
+    const semDados = { ...person(1, "Arvel Crynyd"), birth_year: "unknown", gender: "n/a", hair_color: "none" };
+    handler = (u) => [200, /\/people\/\d/.test(u.pathname) ? semDados : { count: 1, next: null, previous: null, results: [semDados] }];
+    renderAt("/");
+    await screen.findByRole("heading", { name: "Arvel Crynyd" });
+    expect(screen.getByText("Ano de nascimento:").nextSibling.textContent).toBe("desconhecido");
+    cleanup();
+    renderAt("/people/1");
+    await screen.findByRole("heading", { name: "Arvel Crynyd" });
+    expect(screen.getByText("Ano de nascimento").nextSibling.textContent).toBe("desconhecido");
+    expect(screen.getByText("Gênero").nextSibling.textContent).toBe("não se aplica");
+    expect(screen.getByText("Cor do cabelo").nextSibling.textContent).toBe("nenhum");
+  });
+});
+
 describe("título da aba e campo de busca", () => {
   it("o título da aba muda com a página (WCAG 2.4.2)", async () => {
     handler = (u) => {

@@ -4,7 +4,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import Loader from "../../components/Loader";
 import PlanetBadge from "../../components/PlanetBadge";
 import PlanetName from "../../components/PlanetName";
-import { fetchPerson, filmTitles } from "../../lib/swapi";
+import { fetchPerson, filmTitles, valueBR } from "../../lib/swapi";
 import useTitle from "../../lib/useTitle";
 import useRouteFocus from "../../lib/routeFocus";
 import "./styles.css";
@@ -63,7 +63,7 @@ export default function Persona() {
           </div>
           <dl>
             {FIELDS.map(([k, label]) => (
-              <div key={k}><dt>{label}</dt><dd>{persona[k]}</dd></div>
+              <div key={k}><dt>{label}</dt><dd>{valueBR(persona[k])}</dd></div>
             ))}
             <div><dt>Planeta natal</dt><dd><PlanetName url={persona.homeworld} /></dd></div>
           </dl>

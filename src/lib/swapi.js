@@ -71,4 +71,10 @@ const FILMS = {
 export function filmTitles(urls = []) {
   return urls.map(idFromUrl).filter((id) => FILMS[id]).sort((a, b) => a - b).map((id) => FILMS[id]);
 }
+/* A SWAPI responde em inglês quando falta o dado; os demais valores (anos, números, cores) passam como vieram */
+const MISSING = { unknown: "desconhecido", "n/a": "não se aplica", none: "nenhum", male: "masculino", female: "feminino", hermaphrodite: "hermafrodita" };
+
+export function valueBR(value) {
+  return MISSING[value] ?? value;
+}
 /* Fim de swapi.js */

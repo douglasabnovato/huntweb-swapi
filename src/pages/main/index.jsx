@@ -4,7 +4,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import Loader from "../../components/Loader";
 import PlanetBadge from "../../components/PlanetBadge";
 import PlanetName from "../../components/PlanetName";
-import { fetchPeople, idFromUrl } from "../../lib/swapi";
+import { fetchPeople, idFromUrl, valueBR } from "../../lib/swapi";
 import useTitle from "../../lib/useTitle";
 import useRouteFocus from "../../lib/routeFocus";
 import "./styles.css";
@@ -78,7 +78,7 @@ export default function Main() {
               </div>
               <dl>
                 <div><dt>Planeta natal: </dt><dd><PlanetName url={persona.homeworld} /></dd></div>
-                <div><dt>Ano de nascimento: </dt><dd>{persona.birth_year}</dd></div>
+                <div><dt>Ano de nascimento: </dt><dd>{valueBR(persona.birth_year)}</dd></div>
               </dl>
               {/* Nome acessível começa pelo texto visível (WCAG 2.5.3); o resto só o leitor de tela lê */}
               <Link className="button-outline" to={`/people/${idFromUrl(persona.url)}`}>Ver ficha completa<span className="sr-only"> de {persona.name}</span></Link>

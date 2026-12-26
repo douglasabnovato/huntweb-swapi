@@ -138,7 +138,7 @@ test("buscar, abrir o detalhe pelo teclado e voltar com a busca mantida", async 
   await page.keyboard.press("Tab");
   await expect(page.getByRole("button", { name: "Buscar" })).toBeFocused();
   await page.keyboard.press("Tab");
-  const link = page.getByRole("link", { name: "Acessar os detalhes de Luke Skywalker" });
+  const link = page.getByRole("link", { name: "Ver ficha completa de Luke Skywalker" });
   await expect(link).toBeFocused();
   const contorno = await link.evaluate((el) => { const c = getComputedStyle(el); return `${c.outlineStyle} ${c.outlineWidth}`; });
   expect(contorno).toBe("solid 3px");
@@ -223,5 +223,29 @@ test("SWAPI fora do ar: aviso acessível e nova tentativa", async ({ page }) => 
   await page.getByRole("button", { name: "Tentar de novo" }).click();
   await expect(page.getByRole("heading", { name: "Luke Skywalker" })).toBeVisible();
   await expect(page.getByRole("alert")).toHaveCount(0);
+});
+/* #70: a lista ocupa a tela, o emblema segue o planeta natal, o nome pesa mais que o botão, e o vazio tem saída */
+test("lista em grade, com emblema por planeta, e busca vazia com caminho de volta", async ({ page }, info) => {
+  await simularSwapi(page);
+  await page.goto("./");
+  const cartoes = page.getByRole("article");
+  await expect(cartoes).toHaveCount(4);
+  const caixas = await cartoes.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().top));
+  const naPrimeiraLinha = caixas.filter((t) => Math.abs(t - caixas[0]) < 2).length;
+  expect(naPrimeiraLinha, "cartões na primeira linha").toBe(info.project.name === "chromium" ? 3 : 1);
+
+  /* Luke e C-3PO nasceram em Tatooine; R2-D2, em Naboo */
+  const cores = await page.locator(".planet-badge circle").evaluateAll((els) => els.map((e) => getComputedStyle(e).fill));
+  expect(cores[0]).toBe(cores[1]);
+  expect(cores[2]).not.toBe(cores[0]);
+
+  const tamanho = (l) => l.evaluate((e) => parseFloat(getComputedStyle(e).fontSize));
+  expect(await tamanho(cartoes.first().getByRole("heading"))).toBeGreaterThan(await tamanho(cartoes.first().getByRole("link")));
+
+  await page.goto("./?q=ninguem");
+  await expect(page.getByText("Nenhum personagem encontrado para “ninguem”.")).toBeVisible();
+  await semViolacoes(page);
+  await page.getByRole("button", { name: "Ver todos os personagens" }).click();
+  await expect(cartoes).toHaveCount(4);
 });
 /* Fim de fluxo.e2e.js */

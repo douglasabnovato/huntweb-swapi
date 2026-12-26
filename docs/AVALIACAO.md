@@ -1,5 +1,7 @@
 # Avaliação — huntweb-swapi
 
+> Registro histórico. O estado atual está em [MVP.md](MVP.md).
+
 > Data: 30/10/2026 · Base: `815428a`. Teste automático em cópia limpa, no Windows com Node 24; links testados uma vez.
 
 ## Execução

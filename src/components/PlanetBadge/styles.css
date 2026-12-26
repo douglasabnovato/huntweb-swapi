@@ -1,0 +1,5 @@
+/* Emblema do personagem */
+.planet-badge { display: block; flex: none; }
+.planet-badge .ring { fill: none; stroke-width: 4; stroke-linecap: round; }
+.planet-badge text { font: bold 24px Arial, Helvetica, sans-serif; fill: #020004; }
+/* Fim de PlanetBadge/styles.css */

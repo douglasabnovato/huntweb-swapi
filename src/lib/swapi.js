@@ -53,7 +53,7 @@ export async function planetName(url) {
   const id = idFromUrl(url);
   if (!id) return "desconhecido";
   if (!planetCache.has(id)) {
-    planetCache.set(id, getJson(`${SWAPI}/planets/${id}/`).then((p) => p.name).catch(() => "desconhecido"));
+    planetCache.set(id, getJson(`${SWAPI}/planets/${id}/`).then((p) => valueBR(p.name)).catch(() => "desconhecido"));
   }
   return planetCache.get(id);
 }
@@ -70,5 +70,11 @@ const FILMS = {
 /* Filmes do personagem na ordem de lançamento, sem nova chamada à API */
 export function filmTitles(urls = []) {
   return urls.map(idFromUrl).filter((id) => FILMS[id]).sort((a, b) => a - b).map((id) => FILMS[id]);
+}
+/* A SWAPI responde em inglês quando falta o dado; os demais valores (anos, números, cores) passam como vieram */
+const MISSING = { unknown: "desconhecido", "n/a": "não se aplica", none: "nenhum", male: "masculino", female: "feminino", hermaphrodite: "hermafrodita" };
+
+export function valueBR(value) {
+  return MISSING[value] ?? value;
 }
 /* Fim de swapi.js */

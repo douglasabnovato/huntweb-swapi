@@ -1,6 +1,6 @@
 /* Testes: id a partir da URL, lista com planeta resolvido, paginação na URL, busca, erro e detalhe */
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, cleanup } from "@testing-library/react";
+import { render, screen, cleanup, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import App from "../App";
@@ -82,7 +82,7 @@ describe("lista", () => {
     expect(await screen.findByRole("heading", { name: "Luke Skywalker" })).toBeTruthy();
     expect(await screen.findByText("Tatooine")).toBeTruthy();
     expect(await screen.findByText("Eriadu")).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Acessar os detalhes de Wilhuff Tarkin" }).getAttribute("href")).toBe("/people/12");
+    expect(screen.getByRole("link", { name: "Ver ficha completa de Wilhuff Tarkin" }).getAttribute("href")).toBe("/people/12");
     expect(screen.getByRole("button", { name: "Anterior" }).disabled).toBe(true);
     await userEvent.click(screen.getByRole("button", { name: "Próximo" }));
     expect(await screen.findByRole("heading", { name: "Chewbacca" })).toBeTruthy();
@@ -117,6 +117,24 @@ describe("detalhe", () => {
     cleanup();
     renderAt("/people/999");
     expect(await screen.findByRole("heading", { name: "Personagem não encontrado" })).toBeTruthy();
+  });
+});
+
+describe("valores que a SWAPI manda em inglês", () => {
+  it("dado que falta aparece em português na lista e na ficha", async () => {
+    const semDados = { ...person(1, "Arvel Crynyd", 28), birth_year: "unknown", gender: "n/a", hair_color: "none" };
+    /* O planeta 28 da SWAPI se chama "unknown" */
+    handler = (u) => [200, u.pathname.endsWith("/planets/28/") ? { name: "unknown" } : /\/people\/\d/.test(u.pathname) ? semDados : { count: 1, next: null, previous: null, results: [semDados] }];
+    renderAt("/");
+    await screen.findByRole("heading", { name: "Arvel Crynyd" });
+    expect(screen.getByText("Ano de nascimento:").nextSibling.textContent).toBe("desconhecido");
+    await waitFor(() => expect(screen.getByText("Planeta natal:").nextSibling.textContent).toBe("desconhecido"));
+    cleanup();
+    renderAt("/people/1");
+    await screen.findByRole("heading", { name: "Arvel Crynyd" });
+    expect(screen.getByText("Ano de nascimento").nextSibling.textContent).toBe("desconhecido");
+    expect(screen.getByText("Gênero").nextSibling.textContent).toBe("não se aplica");
+    expect(screen.getByText("Cor do cabelo").nextSibling.textContent).toBe("nenhum");
   });
 });
 

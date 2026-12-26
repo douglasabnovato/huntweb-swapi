@@ -1,5 +1,7 @@
 # Plano estratégico — huntweb-swapi
 
+> Registro histórico. O estado atual está em [MVP.md](MVP.md).
+
 > Criado em 30/10/2026. Diagnóstico em `AVALIACAO.md`.
 
 ## Objetivo

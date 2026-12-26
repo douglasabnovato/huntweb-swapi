@@ -2,8 +2,9 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import Loader from "../../components/Loader";
+import PlanetBadge from "../../components/PlanetBadge";
 import PlanetName from "../../components/PlanetName";
-import { fetchPeople, idFromUrl } from "../../lib/swapi";
+import { fetchPeople, idFromUrl, valueBR } from "../../lib/swapi";
 import useTitle from "../../lib/useTitle";
 import useRouteFocus from "../../lib/routeFocus";
 import "./styles.css";
@@ -51,31 +52,45 @@ export default function Main() {
       <form className="search" role="search" onSubmit={handleSearch}>
         <label htmlFor="search">Buscar personagem pelo nome</label>
         <input id="search" type="search" placeholder="Nome (ex.: Luke)" value={term} onChange={(e) => setTerm(e.target.value)} />
-        <button type="submit">Buscar</button>
+        <button type="submit" className="button">Buscar</button>
       </form>
 
       {error && (
-        <div className="error" role="alert">
+        <div className="message error" role="alert">
           <p>{error}</p>
-          <button type="button" onClick={() => setAttempt((a) => a + 1)}>Tentar de novo</button>
+          <button type="button" className="button" onClick={() => setAttempt((a) => a + 1)}>Tentar de novo</button>
         </div>
       )}
       {!data && !error && <Loader label="Carregando personagens…" />}
-      {data && data.results.length === 0 && <p className="empty">Nenhum personagem encontrado para “{search}”.</p>}
-      {data && data.results.map((persona) => (
-        <article key={persona.url}>
-          <h2>{persona.name}</h2>
-          <p><strong>Planeta natal: </strong><PlanetName url={persona.homeworld} /></p>
-          <p><strong>Ano de nascimento: </strong>{persona.birth_year}</p>
-          {/* Nome acessível começa pelo texto visível (WCAG 2.5.3); o resto só o leitor de tela lê */}
-          <Link to={`/people/${idFromUrl(persona.url)}`}>Acessar<span className="sr-only"> os detalhes de {persona.name}</span></Link>
-        </article>
-      ))}
+      {data && data.results.length === 0 && (
+        <div className="message">
+          <p>Nenhum personagem encontrado para “{search}”.</p>
+          <button type="button" className="button" onClick={() => setParams({})}>Ver todos os personagens</button>
+        </div>
+      )}
+      {data && data.results.length > 0 && (
+        <div className="people">
+          {data.results.map((persona) => (
+            <article key={persona.url}>
+              <div className="who">
+                <PlanetBadge name={persona.name} homeworld={persona.homeworld} />
+                <h2>{persona.name}</h2>
+              </div>
+              <dl>
+                <div><dt>Planeta natal: </dt><dd><PlanetName url={persona.homeworld} /></dd></div>
+                <div><dt>Ano de nascimento: </dt><dd>{valueBR(persona.birth_year)}</dd></div>
+              </dl>
+              {/* Nome acessível começa pelo texto visível (WCAG 2.5.3); o resto só o leitor de tela lê */}
+              <Link className="button-outline" to={`/people/${idFromUrl(persona.url)}`}>Ver ficha completa<span className="sr-only"> de {persona.name}</span></Link>
+            </article>
+          ))}
+        </div>
+      )}
       {data && data.results.length > 0 && (
         <nav className="actions" aria-label="Paginação">
-          <button type="button" disabled={!data.previous} onClick={() => go(page - 1)}>Anterior</button>
+          <button type="button" className="button-outline" disabled={!data.previous} onClick={() => go(page - 1)}>Anterior</button>
           <span aria-live="polite">Página {page} de {Math.max(1, Math.ceil(data.count / 10))}</span>
-          <button type="button" disabled={!data.next} onClick={() => go(page + 1)}>Próximo</button>
+          <button type="button" className="button-outline" disabled={!data.next} onClick={() => go(page + 1)}>Próximo</button>
         </nav>
       )}
     </div>

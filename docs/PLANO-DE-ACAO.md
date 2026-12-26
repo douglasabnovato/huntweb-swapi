@@ -1,5 +1,7 @@
 # Plano de ação — Huntweb SWAPI
 
+> Registro histórico. O estado atual está em [MVP.md](MVP.md).
+
 Timebox: 30 min.
 
 | MoSCoW | Item | Ganho | Esforço | Status |

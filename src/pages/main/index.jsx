@@ -81,7 +81,7 @@ export default function Main() {
                 <div><dt>Ano de nascimento: </dt><dd>{valueBR(persona.birth_year)}</dd></div>
               </dl>
               {/* Nome acessível começa pelo texto visível (WCAG 2.5.3); o resto só o leitor de tela lê */}
-              <Link className="button-outline" to={`/people/${idFromUrl(persona.url)}`}>Ver ficha completa<span className="sr-only"> de {persona.name}</span></Link>
+              <Link className="button-outline" to={`/people/${idFromUrl(persona.url)}`}>Ver ficha completa <span className="sr-only">de {persona.name}</span></Link>
             </article>
           ))}
         </div>

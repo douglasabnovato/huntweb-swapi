@@ -27,4 +27,24 @@
         transform: rotate(360deg);
     }
 }
+
+/* Quem pede menos movimento vê o ícone parado e o texto da espera, que nos outros casos só o leitor de tela lê (#73) */
+@media (prefers-reduced-motion: reduce) {
+    #loader {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    #loader .loader-image {
+        animation: none;
+    }
+
+    #loader .sr-only {
+        position: static;
+        width: auto;
+        height: auto;
+        margin: 0;
+        clip: auto;
+    }
+}
 /* Fim de Loader/styles.css */

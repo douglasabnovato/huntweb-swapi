@@ -30,9 +30,11 @@ describe("swapi", () => {
 describe("falhas da SWAPI", () => {
   it("rede caída e tempo esgotado viram mensagem; troca de página segue como AbortError", async () => {
     globalThis.fetch = vi.fn(async () => { throw new TypeError("Failed to fetch"); });
-    await expect(getJson("https://swapi.dev/api/people/")).rejects.toThrow(/Verifique sua conexão/);
+    await expect(getJson("https://swapi.dev/api/people/")).rejects.toThrow("Não foi possível buscar os dados. Verifique sua conexão.");
     globalThis.fetch = vi.fn(async () => { throw new DOMException("tempo", "TimeoutError"); });
-    await expect(getJson("https://swapi.dev/api/people/")).rejects.toThrow(/demorou demais/);
+    await expect(getJson("https://swapi.dev/api/people/")).rejects.toThrow("Os dados demoraram demais para chegar. Tente de novo.");
+    globalThis.fetch = vi.fn(async () => ({ ok: false, status: 503 }));
+    await expect(getJson("https://swapi.dev/api/people/")).rejects.toThrow("Os dados estão indisponíveis no momento. Tente de novo.");
     globalThis.fetch = vi.fn(async () => { throw new DOMException("troca", "AbortError"); });
     await expect(getJson("https://swapi.dev/api/people/")).rejects.toMatchObject({ name: "AbortError" });
   });
@@ -58,7 +60,7 @@ describe("falhas da SWAPI", () => {
     handler = (u) => (u.pathname.endsWith("/people/1/") ? (fora ? [503, {}] : [200, person(1, "Luke Skywalker")]) : [404, {}]);
     renderAt("/people/1");
     expect(await screen.findByRole("heading", { name: "Não foi possível carregar" })).toBeTruthy();
-    expect(screen.getByRole("alert").textContent).toMatch(/indisponível/);
+    expect(screen.getByRole("alert").textContent).toMatch(/indisponíveis/);
     fora = false;
     await userEvent.click(screen.getByRole("button", { name: "Tentar de novo" }));
     expect(await screen.findByRole("heading", { name: "Luke Skywalker" })).toBeTruthy();
@@ -92,7 +94,7 @@ describe("lista", () => {
   it("busca sem resultados e erro com nova tentativa", async () => {
     handler = (u) => (u.searchParams.get("search") === "xyz" ? [200, { count: 0, next: null, previous: null, results: [] }] : [500, {}]);
     renderAt("/");
-    expect((await screen.findByRole("alert")).textContent).toMatch(/indisponível/);
+    expect((await screen.findByRole("alert")).textContent).toMatch(/indisponíveis/);
     await userEvent.type(screen.getByLabelText(/Buscar personagem/), "xyz");
     await userEvent.click(screen.getByRole("button", { name: "Buscar" }));
     expect(await screen.findByText(/Nenhum personagem encontrado/)).toBeTruthy();
@@ -117,6 +119,27 @@ describe("detalhe", () => {
     cleanup();
     renderAt("/people/999");
     expect(await screen.findByRole("heading", { name: "Personagem não encontrado" })).toBeTruthy();
+  });
+});
+
+describe("planeta natal depois de uma falha de rede (#75)", () => {
+  it("a falha tem texto próprio, a tela seguinte busca de novo e o nome carregado fica guardado", async () => {
+    let fora = true;
+    const nascido = person(10, "Obi-Wan Kenobi", 29);
+    handler = (u) => {
+      if (u.pathname.endsWith("/planets/29/")) return fora ? [503, {}] : [200, { name: "Stewjon" }];
+      return [200, /\/people\/\d/.test(u.pathname) ? nascido : { count: 1, next: null, previous: null, results: [nascido] }];
+    };
+    const buscasDoPlaneta = () => fetch.mock.calls.filter(([u]) => String(u).includes("/planets/29/")).length;
+    renderAt("/");
+    await waitFor(() => expect(screen.getByText("Planeta natal:").nextSibling.textContent).toBe("não foi possível carregar"));
+    fora = false;
+    await userEvent.click(screen.getByRole("link", { name: /Ver ficha completa/ }));
+    await waitFor(() => expect(screen.getByText("Planeta natal").nextSibling.textContent).toBe("Stewjon"));
+    expect(buscasDoPlaneta()).toBe(2);
+    await userEvent.click(screen.getByRole("link", { name: "Ir para a lista" }));
+    await waitFor(() => expect(screen.getByText("Planeta natal:").nextSibling.textContent).toBe("Stewjon"));
+    expect(buscasDoPlaneta()).toBe(2);
   });
 });
 

@@ -25,12 +25,12 @@ export async function getJson(url, { signal } = {}) {
   try {
     res = await fetch(url, { signal: withTimeout(signal) });
   } catch (err) {
-    if (err.name === "TimeoutError") throw new Error("A SWAPI demorou demais para responder. Tente de novo.", { cause: err });
+    if (err.name === "TimeoutError") throw new Error("Os dados demoraram demais para chegar. Tente de novo.", { cause: err });
     if (err.name === "AbortError") throw err;
-    throw new Error("Não foi possível falar com a SWAPI. Verifique sua conexão.", { cause: err });
+    throw new Error("Não foi possível buscar os dados. Verifique sua conexão.", { cause: err });
   }
   if (res.status === 404) throw Object.assign(new Error("Não encontrado."), { status: 404 });
-  if (!res.ok) throw new Error("A SWAPI está indisponível no momento. Tente de novo.");
+  if (!res.ok) throw new Error("Os dados estão indisponíveis no momento. Tente de novo.");
   return res.json();
 }
 
@@ -48,12 +48,18 @@ export function fetchPerson(id, opts) {
 
 const planetCache = new Map(planets.results.map((p) => [idFromUrl(p.url), p.name]));
 
-/* Nome do planeta natal: usa o JSON local e, se faltar, busca uma vez e guarda */
+/* "desconhecido" é o dado que a SWAPI não tem; a busca que falhou diz outra coisa (#75) */
+export const PLANET_FAILED = "não foi possível carregar";
+
+/* Nome do planeta natal: usa o JSON local e, se faltar, busca uma vez e guarda. A falha não fica guardada: a próxima tela tenta de novo */
 export async function planetName(url) {
   const id = idFromUrl(url);
   if (!id) return "desconhecido";
   if (!planetCache.has(id)) {
-    planetCache.set(id, getJson(`${SWAPI}/planets/${id}/`).then((p) => valueBR(p.name)).catch(() => "desconhecido"));
+    planetCache.set(id, getJson(`${SWAPI}/planets/${id}/`).then((p) => valueBR(p.name)).catch(() => {
+      planetCache.delete(id);
+      return PLANET_FAILED;
+    }));
   }
   return planetCache.get(id);
 }

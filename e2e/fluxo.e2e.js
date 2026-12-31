@@ -248,4 +248,51 @@ test("lista em grade, com emblema por planeta, e busca vazia com caminho de volt
   await page.getByRole("button", { name: "Ver todos os personagens" }).click();
   await expect(cartoes).toHaveCount(4);
 });
+
+/* #74: passar páginas só pelo teclado, sem o foco cair no body durante a carga, na última nem na primeira página */
+test("paginação pelo teclado mantém o foco e o aviso da página", async ({ page }) => {
+  let soltar = () => {};
+  let segurar = false;
+  await page.route(`${API}/**`, async (route) => {
+    const n = Number(new URL(route.request().url()).searchParams.get("page"));
+    if (segurar) await new Promise((r) => { soltar = r; });
+    const results = Array.from({ length: n < 3 ? 10 : 5 }, (_, i) => person((n - 1) * 10 + i + 1, `Pessoa ${(n - 1) * 10 + i + 1}`));
+    return route.fulfill({ json: { count: 25, next: n < 3 ? "x" : null, previous: n > 1 ? "x" : null, results } });
+  });
+  await page.goto("./");
+  await expect(page.getByRole("article")).toHaveCount(10);
+  const anterior = page.getByRole("button", { name: "Anterior" });
+  const proximo = page.getByRole("button", { name: "Próximo" });
+  const aviso = page.getByText(/^Página \d de 3$/);
+  /* Marca o elemento: se ele for recriado, o leitor de tela pode não falar a mudança */
+  await aviso.evaluate((el) => { el.dataset.mesmo = "sim"; });
+  segurar = true;
+
+  const passar = async (n, foco) => {
+    await page.keyboard.press("Enter");
+    /* Durante a carga: aviso já com a página nova, e o foco num elemento visível */
+    await expect(page.getByTestId("loader")).toBeVisible();
+    await expect(aviso).toHaveText(`Página ${n} de 3`);
+    await expect(foco).toBeFocused();
+    await expect.poll(() => { soltar(); return page.getByTestId("loader").count(); }).toBe(0);
+    await expect(page.getByRole("heading", { name: `Pessoa ${(n - 1) * 10 + 1}`, exact: true })).toBeVisible();
+    await expect(foco).toBeFocused();
+    await expect(foco).toBeInViewport();
+    await expect(aviso).toHaveAttribute("data-mesmo", "sim");
+  };
+
+  await proximo.focus();
+  await passar(2, proximo);
+  /* Na última, "Próximo" desliga e o foco passa para o aviso; Shift+Tab chega em "Anterior" */
+  await passar(3, aviso);
+  await expect(proximo).toBeDisabled();
+  await semViolacoes(page);
+  await page.keyboard.press("Shift+Tab");
+  await expect(anterior).toBeFocused();
+  await passar(2, anterior);
+  await passar(1, aviso);
+  await expect(anterior).toBeDisabled();
+  await page.keyboard.press("Tab");
+  await expect(proximo).toBeFocused();
+});
 /* Fim de fluxo.e2e.js */

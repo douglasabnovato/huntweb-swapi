@@ -43,10 +43,10 @@ cp -n .env.example .env
 
 ```bash
 npm run lint
-npm test                          # 11 testes (Vitest)
+npm test                          # Vitest
 npm run build
 npx playwright install chromium   # só na primeira vez
-npm run test:e2e                  # 12 testes (Playwright), com axe, no computador e a 320 px
+npm run test:e2e                  # Playwright com axe, no computador e a 320 px
 ```
 
 Os testes no navegador simulam a SWAPI.

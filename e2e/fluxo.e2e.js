@@ -217,12 +217,29 @@ test("abrir o detalhe direto pelo endereço e ver a página não encontrada", as
 test("SWAPI fora do ar: aviso acessível e nova tentativa", async ({ page }) => {
   const estado = await simularSwapi(page, { fora: true });
   await page.goto("./");
-  await expect(page.getByRole("alert")).toContainText("indisponível");
+  await expect(page.getByRole("alert")).toContainText("indisponíveis");
   await semViolacoes(page);
   estado.fora = false;
   await page.getByRole("button", { name: "Tentar de novo" }).click();
   await expect(page.getByRole("heading", { name: "Luke Skywalker" })).toBeVisible();
   await expect(page.getByRole("alert")).toHaveCount(0);
+});
+
+test("espera: com menos movimento, o ícone fica parado e o texto aparece; sem o pedido, ele gira (#73)", async ({ page }) => {
+  let soltar;
+  const espera = new Promise((ok) => { soltar = ok; });
+  await page.route(`${API}/**`, async (route) => { await espera; await route.fulfill({ json: { count: 1, next: null, previous: null, results: [TODOS[0]] } }); });
+  await page.goto("./");
+  const icone = page.locator("#loader .loader-image");
+  const texto = page.locator("#loader").getByText("Carregando personagens…");
+  await expect(icone).toHaveCSS("animation-name", "none");
+  expect((await texto.boundingBox()).width).toBeGreaterThan(100);
+  await semViolacoes(page);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(icone).toHaveCSS("animation-name", "loaderSpin");
+  expect((await texto.boundingBox()).width).toBeLessThanOrEqual(1);
+  soltar();
+  await expect(page.getByRole("heading", { name: "Luke Skywalker" })).toBeVisible();
 });
 /* #70: a lista ocupa a tela, o emblema segue o planeta natal, o nome pesa mais que o botão, e o vazio tem saída */
 test("lista em grade, com emblema por planeta, e busca vazia com caminho de volta", async ({ page }, info) => {

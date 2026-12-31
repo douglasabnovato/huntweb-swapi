@@ -38,7 +38,7 @@ Validação feita antes da entrega (sandbox, Node 22):
 ### A SWAPI (URL base)
 
 - O app usa `https://swapi.dev/api` (HTTPS, sem chave), a menos que `VITE_SWAPI_URL` diga outra coisa.
-- A swapi.dev teve o certificado HTTPS vencido várias vezes (issue [phalt/swapi#149](https://github.com/phalt/swapi/issues/149), com relatos até 2025). Com certificado vencido, o navegador bloqueia as chamadas e o app mostra "Não foi possível falar com a SWAPI".
+- A swapi.dev teve o certificado HTTPS vencido várias vezes (issue [phalt/swapi#149](https://github.com/phalt/swapi/issues/149), com relatos até 2025). Com certificado vencido, o navegador bloqueia as chamadas e o app mostra "Não foi possível buscar os dados".
 - Daqui não consegui chamar nenhuma SWAPI para testar. **Não troquei a URL**: as alternativas conhecidas não têm o mesmo formato. O app precisa de lista paginada (`count`, `next`, `previous`, `results`, 10 por página) e busca com `?search=`. A `swapi.info` devolve listas completas, sem paginação nem busca, e a `swapi.tech` usa outro formato (`uid`, busca por `?name=`, detalhe em `result.properties`). Trocar para qualquer uma delas exige mudar `src/lib/swapi.js` e as páginas.
 
 ### Limitações do plano gratuito
@@ -71,7 +71,7 @@ Validação feita antes da entrega (sandbox, Node 22):
 2. `npm ci`
 3. `npm test` (11 testes no Vitest) e, com o Chromium instalado (`npx playwright install chromium`), `npm run test:e2e` (4 testes no navegador)
 4. `npm run build` (confira que `build/404.html` foi gerado)
-5. `npm run preview` e abrir `http://localhost:4173/huntweb-swapi/`: a lista precisa carregar. Se aparecer "Não foi possível falar com a SWAPI", abra `https://swapi.dev/api/people/1/` no navegador: se ele avisar que o certificado venceu, veja "Decisões pendentes".
+5. `npm run preview` e abrir `http://localhost:4173/huntweb-swapi/`: a lista precisa carregar. Se aparecer "Não foi possível buscar os dados", abra `https://swapi.dev/api/people/1/` no navegador: se ele avisar que o certificado venceu, veja "Decisões pendentes".
 
 ### Etapa 2 · Ligar o GitHub Pages (responsável, #25)
 
